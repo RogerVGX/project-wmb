@@ -11,11 +11,13 @@ npm run dev
 
 ## Windows x64 · Instalador
 
-Copia `release/Project-WMB-0.2.5-x64-Setup.exe` al PC de destino, cierra Project WMB y ejecuta el instalador. La instalación es por usuario, funciona sin conexión e incluye Electron, SQLite y la biblioteca en español. Crea accesos en el escritorio y en el menú Inicio. Para actualizar, ejecuta el nuevo Setup con la misma cuenta de Windows.
+Descarga [Project-WMB-0.2.6-x64-Setup.exe](https://github.com/RogerVGX/project-wmb/releases/download/v0.2.6/Project-WMB-0.2.6-x64-Setup.exe), cierra Project WMB y ejecuta el instalador. La instalación es por usuario, funciona sin conexión e incluye Electron, SQLite y la biblioteca en español. Crea accesos en el escritorio y en el menú Inicio. Para actualizar, ejecuta el nuevo Setup con la misma cuenta de Windows.
 
 Los binarios se instalan normalmente en `%LOCALAPPDATA%\Programs\project-wmb`. En las propiedades del ejecutable y en **Aplicaciones instaladas** figura Roger Ramirez. La distribución carece de firma digital, por lo que los avisos de seguridad de Windows pueden indicar que el editor es desconocido.
 
 El perfil sigue en `%APPDATA%\project-wmb`, fuera de la instalación. Si falta `wmb.sqlite`, el primer inicio copia la base inicial de 495 sermones y 116.274 párrafos. Si usabas el portable en esa cuenta, se reutiliza la biblioteca. Actualizar o desinstalar y reinstalar de forma normal conserva la base, los marcadores, el historial, los temas y las preferencias. Para respaldar el perfil, cierra la aplicación y copia la carpeta completa. El instalador no transfiere tus datos a otro PC.
+
+Cuando la biblioteca está lista, la ventana de control consulta una vez [GitHub Releases](https://github.com/RogerVGX/project-wmb/releases/latest) en segundo plano. Si hay una versión más reciente, pulsa **Nueva versión** en el encabezado para abrir su publicación en el navegador y descargar el instalador manualmente. La **×** oculta solo esa versión en el perfil local. Sin conexión, ante errores de GitHub o tras 5 segundos de espera, la aplicación continúa sin mostrar avisos.
 
 ### Compilar y comprobar la distribución
 
@@ -32,7 +34,7 @@ npm run test:installer
 
 La compilación puede descargar herramientas de empaquetado. Valida la semilla antes de empaquetar y excluye PDF, JSON originales, respaldos e informes. El nombre del instalador refleja la versión de `package.json` y el campo `author` determina la compañía y el editor registrado.
 
-Ejecuta la prueba de instalación en una sesión de Windows sin Project WMB instalado ni en ejecución. Crea temporalmente accesos y una entrada en Aplicaciones instaladas, inicia la aplicación con un perfil de prueba y retira la instalación al terminar. Sin argumentos prueba la reinstalación de la misma versión. Para verificar una actualización entre versiones, indica un instalador anterior de confianza, por ejemplo `npm run test:installer -- build-seed/previous/Project-WMB-0.2.4-x64-Setup.exe`. Véase [instalador para Windows](spec/SPEC-windows-installer.md).
+Ejecuta la prueba de instalación en una sesión de Windows sin Project WMB instalado ni en ejecución. Crea temporalmente accesos y una entrada en Aplicaciones instaladas, inicia la aplicación con un perfil de prueba y retira la instalación al terminar. Sin argumentos prueba la reinstalación de la misma versión. Para verificar una actualización entre versiones, indica un instalador anterior de confianza, por ejemplo `npm run test:installer -- release/Project-WMB-0.2.5-x64-Setup.exe`. Véase [instalador para Windows](spec/SPEC-windows-installer.md).
 
 La [versión portable](spec/windows-portable.md) se puede generar por separado con `npm run dist:portable` y comprobar con `npm run test:portable`.
 

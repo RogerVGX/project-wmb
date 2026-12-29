@@ -10,6 +10,8 @@ const { openDatabase, importJson } = require('../dist-electron/main/database.cjs
 const profile = mkdtempSync(join(tmpdir(), 'wmb-smoke-'));
 app.setPath('userData', profile);
 delete process.env.VITE_DEV_SERVER_URL;
+// A missing public release must leave the complete projection workflow usable.
+globalThis.fetch = async () => new Response(null, {status:404});
 const db = openDatabase(join(profile, 'wmb.sqlite'));
 importJson(db, join(__dirname, '../fixtures/sermon.json'));
 db.close();
@@ -88,6 +90,8 @@ async function run() {
     }
   };
   await waitFor(() => ui("!!document.querySelector('.list-item')"));
+  assert.equal(await ui('window.wmb.checkForUpdates()'), null);
+  assert.equal(await ui("document.querySelector('.update-banner, .alert')"), null);
   const prepared = BrowserWindow.getAllWindows().find(win=>win!==control);
   assert.ok(prepared && !prepared.isVisible(), 'Secondary prepared in the background');
   assert.equal(await ui("window.wmb.displays().then(ds=>ds.find(d=>d.selected && !d.active)?.id)"),external.id);

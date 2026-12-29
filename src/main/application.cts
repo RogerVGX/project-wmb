@@ -14,6 +14,7 @@ import { PluginServer } from './plugin-server.cjs';
 import { ContentSearch } from './search-worker.cjs';
 import { ensureLibrary } from './seed.cjs';
 import { importFolder, importLanguage } from './import-folder.cjs';
+import { registerUpdateCheck } from './update-ipc.cjs';
 
 function searchOptions(value: unknown): SearchOptions | boolean {
  if (typeof value === 'boolean') return value;
@@ -56,6 +57,7 @@ export function startControl(icon:string, attachSplash:(control:BrowserWindow)=>
  const prefs = { preload: join(__dirname, '../preload/index.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true };
  const control = new BrowserWindow({ icon, show:false, width: 1440, height: 900, minWidth: 900, minHeight: 600, backgroundColor: '#101218', webPreferences: prefs });
  attachSplash(control);
+ registerUpdateCheck(control);
  const menu = Menu.getApplicationMenu() ?? Menu.buildFromTemplate([
    { role: 'fileMenu' }, { role: 'editMenu' }, { role: 'viewMenu' }, { role: 'windowMenu' }, { role: 'help' },
  ]);

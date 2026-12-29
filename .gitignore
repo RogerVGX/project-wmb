@@ -6,6 +6,7 @@ build-seed/
 *.sqlite*
 data/pdfs/
 data/sermons/
+data/backups/
 data/import-report.json
 data/import-report.json.tmp
 scripts/scraper/

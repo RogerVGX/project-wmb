@@ -1,6 +1,7 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import type { WmbApi } from '../shared/contracts.cjs';
 const api: WmbApi = {
+ checkForUpdates: () => ipcRenderer.invoke('updates:check'),
  manageThemes: operation => ipcRenderer.invoke('themes:manage', operation),
  currentTheme: () => ipcRenderer.invoke('themes:current'),
  onThemeCommand: callback => {

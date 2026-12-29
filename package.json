@@ -1,6 +1,6 @@
 {
   "name": "project-wmb",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "private": true,
   "type": "module",
   "main": "dist-electron/main/index.cjs",
@@ -20,13 +20,15 @@
   "dependencies": {
     "qrcode-generator": "^2.0.4",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "semver": "7.8.6"
   },
   "devDependencies": {
     "@napi-rs/canvas": "1.2.1",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/semver": "^7.7.0",
     "concurrently": "^9.0.0",
     "electron": "^39.0.0",
     "electron-builder": "26.18.0",

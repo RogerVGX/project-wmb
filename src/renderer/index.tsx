@@ -10,6 +10,7 @@ import { Library } from './Library';
 import { ReadingList } from './ReadingList';
 import { ImportControls } from './ImportControls';
 import { PluginPanel } from './PluginPanel';
+import { UpdateBanner } from './UpdateBanner';
 import './style.css';
 import './display.css';
 import './plugin.css';
@@ -208,6 +209,8 @@ function App() {
    <span aria-hidden="true">{settings.showCredit ? '‹' : '›'}</span>
    {settings.showCredit && 'Created by: Roger Ramirez'}
  </button>
+ <div className="header-actions">
+ {libraryReady && settingsReady && <UpdateBanner />}
  <button className="mode-toggle" disabled={!settingsReady} aria-pressed={light}
    title={light?'Cambiar a modo oscuro':'Cambiar a modo claro'}
    onClick={()=>updateSettings({uiMode:light?'dark':'light'})}>
@@ -216,6 +219,7 @@ function App() {
    </svg>
    {light?'Modo claro':'Modo oscuro'}
  </button>
+ </div>
 </header>
  <div className="layout"><aside style={{ width: widths.sidebarWidth, display: settings.sidebarCollapsed ? 'none' : undefined }}>
  <Library sermons={sermons} bookmarks={bookmarks} history={history} select={selectSlide} send={sendDirect} />

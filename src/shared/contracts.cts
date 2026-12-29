@@ -41,7 +41,9 @@ type WorkspaceKeys = 'uiMode' | 'previewWidth' | 'themesWidth';
 type SettingsInput = Omit<Settings,WorkspaceKeys> & Partial<Pick<Settings,WorkspaceKeys>>;
 export type PluginStatus = { running: boolean; host: string; port: number; clients: number; urls: Record<ViewName, string> };
 export type PresentationKey = 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight' | 'Enter';
+export type AvailableUpdate = Readonly<{ tag_name: string; releaseUrl: string }>;
 export type WmbApi = {
+  checkForUpdates(): Promise<AvailableUpdate | null>;
   manageThemes(operation: ThemeOperation): Promise<ThemeReply>;
   currentTheme(): Promise<PublicTheme>;
   onPublicTheme(callback: (theme: PublicTheme) => void): () => void;
