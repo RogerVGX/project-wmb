@@ -1,0 +1,91 @@
+/* The plugin shares the control window's surface, typography and focus colors. */
+dialog.plugin-panel {
+  color-scheme:inherit; color:var(--ink); background:var(--panel);
+  border:1px solid var(--edge); border-radius:12px; padding:0;
+  box-shadow:0 20px 80px #0009; scrollbar-color:var(--edge) var(--panel);
+  width:min(770px,95vw); max-height:94vh; font-size:13px;
+}
+.plugin-panel[open] { display:flex; flex-direction:column }
+.plugin-panel::backdrop { background:#050609bb }
+.plugin-panel.editing { width:min(900px,95vw); height:min(720px,94vh) }
+.plugin-panel.maximized { width:96vw; height:94vh }
+.plugin-panel button,.plugin-panel select,.plugin-panel input:not([type=checkbox]) {
+  font:inherit; font-size:12px; color:inherit; border-radius:6px;
+  background:var(--surface); border:1px solid var(--edge); padding:8px 13px;
+}
+.plugin-panel button {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-weight:500; min-height:34px;
+}
+.plugin-panel button:hover:not(:disabled) { background:var(--hover); border-color:var(--edge) }
+.plugin-panel button.accent { background:#7562dc; border-color:#9384f6; color:white; font-weight:600 }
+.plugin-panel button.accent:hover:not(:disabled) { background:#856ff5 }
+.plugin-panel :focus-visible { outline:2px solid var(--focus); outline-offset:2px }
+.plugin-panel input:not([type=checkbox]),.plugin-panel select { background:var(--well); border-color:var(--edge); min-height:35px }
+.plugin-panel input[type=number] { width:88px }
+.plugin-panel input:disabled { color:var(--soft) }
+.plugin-panel input[type=checkbox] { margin:0; width:15px; height:15px }
+.plugin-caption,.plugin-foot,.plugin-actions,.editor-heading,.plugin-options,.server-fields {
+  display:flex; align-items:center; flex-wrap:wrap; gap:12px;
+}
+.plugin-caption { flex:none; background:var(--surface); border-bottom:1px solid var(--line); padding:13px 20px; gap:6px }
+.plugin-caption h2 { font-size:16px; font-weight:600; margin:0 auto 0 6px }
+.plugin-mark { color:var(--accent); display:flex; padding:7px; border-radius:8px; background:var(--tint) }
+.plugin-mark svg { width:20px; height:20px }
+.plugin-caption button,.source button,.plugin-panel button.optional,.plugin-panel nav button {
+  background:transparent; border:1px solid transparent; color:var(--soft); padding:6px;
+}
+.plugin-caption button { width:32px; min-height:32px }
+.plugin-panel nav { display:flex; gap:6px; padding:0 24px; border-bottom:1px solid var(--line) }
+.plugin-panel nav button { height:44px; padding:0 16px; margin-bottom:-1px; border-radius:0; font-size:13px }
+.plugin-panel nav button[aria-pressed=true] { color:var(--accent); border-bottom:2px solid var(--focus) }
+.plugin-main,.plugin-config-page,.css-editor { flex:1; overflow:auto; padding:20px 24px; min-height:0 }
+.plugin-panel h3,.plugin-config-page legend {
+  color:var(--soft); font-size:11px; text-transform:uppercase; letter-spacing:.09em; font-weight:650; margin:22px 0 10px;
+}
+.server-fields { align-items:end; flex-wrap:nowrap }
+.server-fields label { display:grid; gap:7px; color:var(--soft); font-size:12px }
+.server-fields label:first-child { flex:1 }
+.server-fields button { height:35px; min-width:142px }
+.source-links { border-radius:8px; background:var(--well); border:1px solid var(--line) }
+.source { display:grid; grid-template-columns:110px minmax(0,1fr) 34px 34px; align-items:center; padding:7px 12px 7px 16px; gap:6px }
+.source + .source { border-top:1px solid var(--line) }
+.source span { font-size:12px; font-weight:600 }
+.source button.url { font:13px Consolas,monospace; color:var(--accent); justify-content:flex-start; overflow-wrap:anywhere; text-align:left }
+.source .mini-qr[aria-expanded=true] { color:var(--accent); background:var(--tint) }
+.plugin-panel .qr-large { display:flex; flex-direction:column; margin:12px auto; padding:14px; max-width:100%; overflow-wrap:anywhere }
+.qr-large img { display:block; max-width:100%; image-rendering:pixelated; border-radius:4px }
+.plugin-panel button.optional { margin-top:6px; padding-left:0; gap:4px }
+.optional[aria-expanded=true] svg { transform:rotate(90deg) }
+.optional-details,.css-guide { font-size:12px; line-height:1.6; color:var(--soft) }
+.custom-box h3 { margin-top:12px }
+.custom-box div { display:grid; grid-template-columns:repeat(4,1fr); gap:9px }
+.custom-box svg { color:var(--accent) }
+.plugin-options,.plugin-foot { justify-content:space-between; font-size:12px; color:var(--soft) }
+.plugin-options { margin-top:20px }
+.plugin-options label,.plugin-columns label,.plugin-config-page label { display:inline-flex; gap:8px; align-items:center }
+.plugin-foot { background:var(--panel); border-top:1px solid var(--line); padding:13px 24px }
+.plugin-foot strong { font-weight:500; display:flex; gap:8px; align-items:center }
+.plugin-foot strong::before { content:""; width:8px; height:8px; background:#757e94; border-radius:50% }
+.plugin-foot strong.running::before { background:var(--success) }
+.plugin-foot [role=status] { color:var(--accent) }
+.plugin-foot [role=alert] { color:var(--danger); overflow-wrap:anywhere }
+.plugin-config-page { display:grid; align-content:start; gap:18px }
+.plugin-config-page fieldset {
+  margin:0; border:1px solid var(--edge); border-radius:8px; padding:14px 16px; display:grid; gap:10px;
+  background:var(--panel); min-width:0; align-content:start;
+}
+.plugin-config-page legend { padding:0 6px; margin:0 }
+.plugin-config-page fieldset > button { justify-self:start }
+.layout-option { display:grid; grid-template-columns:1fr auto; align-items:center; gap:10px }
+.plugin-columns { display:grid; gap:16px; grid-template-columns:1fr 1fr }
+.css-editor { display:flex; flex-direction:column; gap:14px }
+.editor-heading { justify-content:space-between }
+.editor-heading strong { color:var(--accent); font:14px Consolas,monospace }
+.css-guide code { margin-left:10px; color:var(--soft) }
+.css-editor textarea {
+  color:var(--ink); background:var(--canvas); border:1px solid var(--edge); border-radius:7px; padding:16px;
+  resize:none; flex:1; min-height:180px; font:14px/1.6 Consolas,monospace; tab-size:2; caret-color:var(--accent);
+}
+.plugin-actions { justify-content:flex-end }
+.plugin-actions small { order:-1; margin-right:auto; color:var(--warning); font-size:12px }

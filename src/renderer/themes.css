@@ -1,0 +1,97 @@
+.themes-pane { flex:none; min-height:0; background:var(--side); border-left:1px solid var(--line) }
+.themes { height:100%; display:flex; flex-direction:column; padding-top:12px }
+.themes-title { display:flex; align-items:center; gap:4px; justify-content:space-between; margin:0 8px 10px 12px }
+.themes-title h2 { font-size:15px; margin:0 }
+.theme-trigger { position:relative }
+.theme-trigger button,.theme-message button { border:none; padding:5px; border-radius:5px; background:transparent; display:block }
+.theme-trigger button svg { display:block }
+.theme-trigger button:hover,.theme-trigger button[aria-expanded=true] { background:var(--hover) }
+.theme-menu {
+  position:absolute; z-index:3; right:0; top:calc(100% + 6px); padding:6px; width:196px;
+  background:var(--panel); border:1px solid var(--edge); box-shadow:0 10px 35px #03071245; border-radius:9px;
+}
+.theme-menu button { width:100%; text-align:left; font-size:12px; padding:9px 12px }
+.theme-menu button:nth-child(3) { margin-bottom:6px }
+.theme-menu button:last-child,.theme-dialog [role=alert] { color:var(--danger) }
+.theme-search { margin:0 8px 10px }
+.theme-search svg { left:7px }
+.theme-search input { min-width:0; padding:8px 3px 8px 25px; font-size:11px }
+.theme-list { overflow:auto; flex:1; min-height:0; padding:4px 7px; scrollbar-width:thin }
+.theme-tile { background:none; border:0; border-radius:6px; display:block; width:100%; margin:0 auto 8px; padding:0; max-width:380px }
+.thumbnail { position:relative; width:100%; aspect-ratio:16/9; border-radius:6px; overflow:hidden; border:2px solid var(--line) }
+.theme-tile span { display:block; font-size:11px; color:var(--soft); padding:4px; text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
+.theme-tile:hover .thumbnail { border-color:var(--dim) }
+.theme-tile[aria-pressed=true] .thumbnail { border-color:var(--focus); box-shadow:0 0 0 2px var(--tint) }
+.theme-tile[aria-pressed=true] span { color:var(--accent); font-weight:650 }
+.theme-message { margin:0 7px 8px; padding:6px; background:var(--tint); overflow:auto; max-height:22vh; font-size:11px; overflow-wrap:anywhere }
+.theme-message button { float:right; font-size:16px; padding:0 4px }
+.theme-message p { color:var(--danger) }
+
+/* Theme editor */
+.theme-dialog {
+  color:var(--ink); color-scheme:inherit; background:var(--panel); padding:0; border:1px solid var(--edge);
+  border-radius:12px; box-shadow:0 20px 80px #0008; font-size:12px;
+}
+.theme-dialog::backdrop { background:#050609b8 }
+.theme-editor[open] {
+  display:flex; flex-direction:column; width:calc(100vw - 32px); height:calc(100vh - 32px);
+  max-height:none; max-width:none; overflow:hidden;
+}
+.theme-dialog h2,.theme-dialog h3 { margin:0; font-size:16px; font-weight:640 }
+.theme-dialog input:not([type=checkbox],[type=file]),.theme-dialog select,.theme-dialog button,.backdrop-tools .file-picker {
+  border-radius:5px; border:1px solid var(--edge); padding:5px 9px; background:var(--surface); color:var(--ink);
+  font:inherit; height:31px;
+}
+.theme-dialog input[type=number] { width:68px }
+.theme-dialog input[type=color] { width:48px; cursor:pointer; padding:1px }
+.theme-dialog button:hover:not(:disabled),.backdrop-tools .file-picker:hover { background:var(--hover) }
+.theme-dialog .primary-action,.theme-dialog .danger { background:var(--primary); color:white; font-weight:600; border-color:transparent }
+.theme-dialog .primary-action:hover:not(:disabled) { background:#5039af }
+.theme-dialog .danger { background:#b63743 }
+.theme-dialog .danger:hover:not(:disabled) { background:#9a2532 }
+.theme-dialog-bar,.theme-editor-foot { display:flex; align-items:center; padding:10px 16px; gap:10px; flex:none }
+.theme-dialog-bar { border-bottom:1px solid var(--line) }
+.theme-dialog-bar h2 { margin-right:auto }
+.theme-dialog-bar label { display:flex; align-items:center; gap:7px; color:var(--soft) }
+.theme-dialog-bar input { width:clamp(125px,15vw,260px) }
+.theme-dialog-bar button { min-width:76px }
+.theme-controls {
+  flex:none; display:grid; grid-template-columns:250px minmax(0,1fr); background:var(--side);
+  padding:12px 16px; gap:16px; max-height:43vh; overflow:auto;
+}
+.backdrop-tools,.theme-fields,.editor-margins,.type-buttons {
+  display:flex; gap:9px; align-items:flex-end; align-content:flex-start; flex-wrap:wrap;
+}
+.backdrop-tools { padding-right:12px; border-right:1px solid var(--line) }
+.backdrop-tools h3 { width:100%; color:var(--soft); font-size:13px; margin:6px 0 1px }
+.backdrop-tools select { max-width:126px }
+.backdrop-tools label:not(.file-picker),.theme-fields label:not(.theme-check) { display:grid; gap:5px; color:var(--soft); font-size:11px }
+.theme-sheets nav { display:flex; flex-wrap:wrap; gap:3px; border-bottom:1px solid var(--line); margin-bottom:12px }
+.theme-sheets nav button { border:0; background:none; color:var(--soft); border-radius:4px 4px 0 0; font-size:12px; border-bottom:2px solid transparent }
+.theme-dialog button[aria-pressed=true] { background:var(--tint); color:var(--accent); border-color:var(--focus) }
+.theme-sheets nav button[aria-pressed=true] { border-bottom-color:var(--focus) }
+.theme-fields { gap:10px 12px }
+.theme-fields select { max-width:168px }
+.theme-check { display:flex; align-items:center; gap:5px; height:31px; cursor:pointer }
+.theme-check input { margin:0 }
+.editor-margins { gap:6px; padding-left:12px; border-left:1px solid var(--line) }
+.editor-margins span { align-self:center; color:var(--dim); font-size:11px }
+.type-buttons { gap:3px }
+.type-buttons button { width:32px }
+.extra-copy input { width:clamp(150px,20vw,360px) }
+.editor-stage { flex:1; min-height:0; display:grid; place-items:center; container-type:size; background:var(--canvas) }
+.editor-stage>.wmb-stage { width:min(100cqw,177.7778cqh); height:min(56.25cqw,100cqh) }
+.theme-editor-foot span { color:var(--dim) }
+.theme-editor-foot span:last-child { margin-left:auto }
+.theme-batch { width:min(480px,95vw); padding:20px; font-size:13px }
+.theme-batch h2 { margin-bottom:16px }
+.theme-batch label { display:flex; align-items:center; gap:8px; padding:6px; overflow-wrap:anywhere }
+.batch-list { margin-top:10px; max-height:50vh; overflow:auto; padding:8px; border:1px solid var(--line); background:var(--well); border-radius:6px }
+.batch-list label:hover { background:var(--hover) }
+.theme-batch .dialog-actions { padding:16px 0 0 }
+@media(max-width:1130px) {
+  .theme-controls { grid-template-columns:225px 1fr; padding:9px; gap:10px }
+  .theme-sheets nav button { padding-inline:6px; font-size:11px }
+  .theme-fields { gap:6px }
+  .backdrop-tools select { max-width:94px }
+}

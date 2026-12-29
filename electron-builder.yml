@@ -1,0 +1,52 @@
+appId: org.projectwmb.desktop
+productName: Project WMB
+directories:
+  output: release
+electronDist: node_modules/electron/dist
+asar: true
+asarUnpack:
+  - dist-electron/main/*.cjs
+  - "**/*.node"
+files:
+  - dist/index.html
+  - dist/assets/**/*
+  - dist-electron/main/*.cjs
+  - dist-electron/preload/*.cjs
+  - dist-electron/shared/*.cjs
+  - package.json
+  - "!data/**/*"
+  - "!scripts/**/*"
+  - "!**/*-report.json"
+extraResources:
+  - from: assets/splash.html
+    to: splash.html
+  - from: assets/splash-logo.png
+    to: splash-logo.png
+  - from: assets/wmb.png
+    to: wmb.png
+  - from: assets/wmb.ico
+    to: wmb.ico
+  - from: build-seed/wmb.sqlite
+    to: seed/wmb.sqlite
+win:
+  icon: assets/wmb.ico
+  target:
+    - target: nsis
+      arch: [x64]
+  signExecutable: false
+  forceCodeSigning: false
+nsis:
+  # Keep the installation identity stable across releases (org.projectwmb.desktop).
+  guid: b6a04305-fd32-55f5-83e1-eabd22c75f55
+  artifactName: Project-WMB-${version}-${arch}-Setup.${ext}
+  oneClick: true
+  perMachine: false
+  deleteAppDataOnUninstall: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Project WMB
+  uninstallDisplayName: Project WMB
+  installerIcon: assets/wmb.ico
+  installerHeaderIcon: assets/wmb.ico
+  uninstallerIcon: assets/wmb.ico
+  differentialPackage: false

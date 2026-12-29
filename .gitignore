@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-electron/
+release/
+build-seed/
+*.sqlite*
+data/pdfs/
+data/sermons/
+data/import-report.json
+data/import-report.json.tmp
+scripts/scraper/
+data/scraper-report.json
+data/scraper-report.json.tmp
+data/batch-1947-1965/
+data/pdfs/*.part

@@ -1,0 +1,51 @@
+/* Operator palette. Public and the OBS views keep their own colors. */
+:root {
+  --canvas:#101218; --well:#11131a; --side:#161820; --panel:#1b1e28;
+  --surface:#282c38; --hover:#34394a; --line:#323744; --edge:#474d60;
+  --ink:#edf0f7; --dim:#a1aabc; --soft:#c5ccdc;
+  --accent:#c5bbff; --tint:#363152; --focus:#9d90ff; --primary:#6451c6;
+  --good:#173c32; --success:#94ded5; --danger:#ffb0ac; --warning:#edbe7a;
+  --error:#533036; --warn:#51442d;
+}
+.app { background:var(--canvas); color:var(--ink); color-scheme:dark; scrollbar-color:var(--edge) var(--panel) }
+.app[data-mode=light] {
+  color-scheme:light;
+  --canvas:#e8ecf3; --well:#f5f7fb; --side:#fafbfe; --panel:#fff;
+  --surface:#f1f3f9; --hover:#e1e5f3; --line:#d4dbe8; --edge:#afb9cf;
+  --ink:#182034; --dim:#55617a; --soft:#36445f;
+  --accent:#5039af; --tint:#ece8ff; --focus:#6651ca; --primary:#5d47c4;
+  --good:#d9f5ea; --success:#086549; --danger:#aa2634; --warning:#81510b;
+  --error:#ffe0df; --warn:#fff2ca;
+}
+.app input::placeholder { color:var(--dim) }
+.app .accept,.app .accent,.app .primary-action {
+  border-color:var(--primary); background:var(--primary); color:white; font-weight:600;
+}
+.app .display-dialog .accept:hover,.app .plugin-panel button.accent:hover:not(:disabled) { background:#5039af }
+.mode-toggle { justify-self:end; display:flex; align-items:center; gap:8px; padding:7px 12px }
+.mode-toggle svg { color:var(--accent) }
+.mode-toggle:hover,.card-actions button:hover { background:var(--hover) }
+.layout aside { max-width:none }
+@container(max-width:240px) {
+  .filters { font-size:10px; gap:7px 3px }
+  .tabs button { padding-inline:2px; font-size:10px }
+  .display-open { font-size:11px; gap:4px }
+}
+.layout main {
+  grid-template-areas:"messages divider outputs" "reading divider outputs" "keys divider outputs";
+  column-gap:0; padding:12px 0 12px 23px; overflow:hidden;
+}
+.resize-handle { position:relative; background:none; display:grid; place-items:center; user-select:none }
+.resize-handle::before { content:""; height:36px; width:3px; border-radius:4px; background:var(--edge) }
+.resize-handle:is(:focus-visible,:hover,:active) { outline:0; background:var(--tint) }
+.resize-handle:is(:focus-visible,:hover,:active)::before { background:var(--focus) }
+.split-previewWidth { grid-area:divider; width:10px }
+.split-themesWidth { width:10px }
+.previews { container-type:inline-size }
+@container(max-width:235px) {
+  .card-heading { padding:12px 9px; letter-spacing:.04em }
+  .card-heading>span:last-child { font-size:8px }
+}
+.public-sample { padding:0; aspect-ratio:16/9 }
+.theme-dialog .alert,.alert { color:var(--danger) }
+.notice { color:var(--warning) }

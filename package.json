@@ -1,0 +1,41 @@
+{
+  "name": "project-wmb",
+  "version": "0.2.5",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main/index.cjs",
+  "scripts": {
+    "pdf-to-json": "node scripts/pdf-to-json/index.mjs",
+    "dev": "concurrently -k \"vite --host 127.0.0.1\" \"tsc -p tsconfig.electron.json --watch\" \"wait-on tcp:127.0.0.1:5173 dist-electron/main/index.cjs && set VITE_DEV_SERVER_URL=http://127.0.0.1:5173&& electron .\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.electron.json",
+    "build": "npm run typecheck && vite build && tsc -p tsconfig.electron.json",
+    "test": "node --test tests/*.test.mjs",
+    "build:icon": "node scripts/build-icon.mjs",
+    "prepare:win": "npm run build:icon && npm run build && node scripts/build-seed.mjs",
+    "dist:win": "npm run prepare:win && electron-builder --win nsis --x64 --publish never",
+    "dist:portable": "npm run prepare:win && electron-builder --win dir --x64 --publish never && node scripts/portable.mjs",
+    "test:installer": "powershell.exe -NoProfile -File tests/installer-smoke.ps1",
+    "test:portable": "node tests/portable-smoke.mjs"
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "concurrently": "^9.0.0",
+    "electron": "^39.0.0",
+    "electron-builder": "26.18.0",
+    "pdfjs-dist": "6.5.438",
+    "resedit": "1.7.2",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "wait-on": "^8.0.0"
+  },
+  "description": "Biblioteca local y proyección de sermones",
+  "author": "Roger Ramirez"
+}
