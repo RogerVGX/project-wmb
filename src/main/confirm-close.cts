@@ -38,4 +38,6 @@ export function confirmClose(control: BrowserWindow, projecting: () => boolean, 
   app.on('before-quit', request);
   control.once('session-end', shutdown);
   autoUpdater.once('before-quit-for-update', shutdown);
+  // The installer has its own confirmation. Never race an ordinary close prompt.
+  return { canQuit: () => !closing && !prompting, shutdown };
 }

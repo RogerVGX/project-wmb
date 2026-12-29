@@ -2,6 +2,14 @@ import { contextBridge, ipcRenderer } from 'electron';
 import type { WmbApi } from '../shared/contracts.cjs';
 const api: WmbApi = {
  checkForUpdates: () => ipcRenderer.invoke('updates:check'),
+ downloadUpdate: () => ipcRenderer.invoke('updates:download'),
+ cancelUpdate: () => ipcRenderer.invoke('updates:cancel'),
+ installUpdate: () => ipcRenderer.invoke('updates:install'),
+ onUpdateProgress: callback => {
+   const listener = (_event: Electron.IpcRendererEvent, value: Parameters<typeof callback>[0]) => callback(value);
+   ipcRenderer.on('updates:progress', listener);
+   return () => ipcRenderer.removeListener('updates:progress', listener);
+ },
  manageThemes: operation => ipcRenderer.invoke('themes:manage', operation),
  currentTheme: () => ipcRenderer.invoke('themes:current'),
  onThemeCommand: callback => {

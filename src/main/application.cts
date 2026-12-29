@@ -14,7 +14,7 @@ import { PluginServer } from './plugin-server.cjs';
 import { ContentSearch } from './search-worker.cjs';
 import { ensureLibrary } from './seed.cjs';
 import { importFolder, importLanguage } from './import-folder.cjs';
-import { registerUpdateCheck } from './update-ipc.cjs';
+import { openLatestRelease, registerUpdateCheck } from './update-ipc.cjs';
 
 function searchOptions(value: unknown): SearchOptions | boolean {
  if (typeof value === 'boolean') return value;
@@ -57,10 +57,11 @@ export function startControl(icon:string, attachSplash:(control:BrowserWindow)=>
  const prefs = { preload: join(__dirname, '../preload/index.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true };
  const control = new BrowserWindow({ icon, show:false, width: 1440, height: 900, minWidth: 900, minHeight: 600, backgroundColor: '#101218', webPreferences: prefs });
  attachSplash(control);
- registerUpdateCheck(control);
  const menu = Menu.getApplicationMenu() ?? Menu.buildFromTemplate([
    { role: 'fileMenu' }, { role: 'editMenu' }, { role: 'viewMenu' }, { role: 'windowMenu' }, { role: 'help' },
  ]);
+ const help = menu.items.find(item => item.role === 'help' || item.label.replaceAll('&', '') === 'Help');
+ help?.submenu?.append(new MenuItem({ label: 'Open releases on GitHub', click: openLatestRelease }));
  function focusControl() {
    if (control.isDestroyed() || (!control.isVisible() && !control.isMinimized())) return;
    if (control.isMinimized()) control.restore();
@@ -228,11 +229,21 @@ export function startControl(icon:string, attachSplash:(control:BrowserWindow)=>
  void load(control).catch(error => {
    if (!control.isDestroyed()) { dialog.showErrorBox('Project WMB', String(error)); app.quit(); }
  });
- confirmClose(control, () => !!live || projection.presenting, projection.dispose);
+ const closing = confirmClose(control, () => !!live || projection.presenting, projection.dispose);
+ const updates = registerUpdateCheck(control, () => importing, closing);
  projection.prepare();
  // Only the control's main frame may request the same close as the title bar.
  control.webContents.ipc.on('control:request-close', event => {
    if (event.senderFrame === control.webContents.mainFrame) control.close();
  });
- app.once('will-quit', () => { void plugin.stop(); void contentSearch.close(); db.close(); });
+ app.once('will-quit', event => {
+   const cleanup = Promise.allSettled([plugin.stop(), contentSearch.close(), updates.dispose()]);
+   db.close();
+   if (updates.active) {
+     // Windows are already closed. Let the worker, HTTP server and temp files
+     // finish before Electron exits and launches the scheduled installer.
+     event.preventDefault();
+     void cleanup.then(() => app.quit());
+   }
+ });
 }

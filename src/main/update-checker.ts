@@ -1,14 +1,23 @@
 import semver from 'semver';
 import type { AvailableUpdate } from '../shared/contracts.cjs';
+import { findInstaller, repository, type Installer } from './update-assets.cjs';
 
-const repository = 'RogerVGX/project-wmb';
 const endpoint = `https://api.github.com/repos/${repository}/releases/latest`;
+export type UpdateRelease = { update: AvailableUpdate; installer: Installer | null };
 
 export async function checkForUpdates(
   currentVersion: string,
   request: typeof fetch = fetch,
   timeoutMs = 5000
 ): Promise<AvailableUpdate | null> {
+  return (await getUpdateRelease(currentVersion, request, timeoutMs))?.update ?? null;
+}
+
+export async function getUpdateRelease(
+  currentVersion: string,
+  request: typeof fetch = fetch,
+  timeoutMs = 5000
+): Promise<UpdateRelease | null> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -29,8 +38,11 @@ export async function checkForUpdates(
     if (!latest || !current || !semver.gt(latest, current)) return null;
     // Never pass a server-supplied URL to the operating system.
     return {
-      tag_name: tag,
-      releaseUrl: `https://github.com/${repository}/releases/tag/${encodeURIComponent(tag)}`
+      update: {
+        tag_name: tag,
+        releaseUrl: `https://github.com/${repository}/releases/tag/${encodeURIComponent(tag)}`
+      },
+      installer: findInstaller(tag, 'assets' in release ? release.assets : null, 'body' in release ? release.body : null)
     };
   } catch {
     // A failed check must not interfere with an offline presentation.

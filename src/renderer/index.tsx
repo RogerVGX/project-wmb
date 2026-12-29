@@ -210,7 +210,6 @@ function App() {
    {settings.showCredit && 'Created by: Roger Ramirez'}
  </button>
  <div className="header-actions">
- {libraryReady && settingsReady && <UpdateBanner />}
  <button className="mode-toggle" disabled={!settingsReady} aria-pressed={light}
    title={light?'Cambiar a modo oscuro':'Cambiar a modo claro'}
    onClick={()=>updateSettings({uiMode:light?'dark':'light'})}>
@@ -221,6 +220,7 @@ function App() {
  </button>
  </div>
 </header>
+ {libraryReady && settingsReady && <UpdateBanner />}
  <div className="layout"><aside style={{ width: widths.sidebarWidth, display: settings.sidebarCollapsed ? 'none' : undefined }}>
  <Library sermons={sermons} bookmarks={bookmarks} history={history} select={selectSlide} send={sendDirect} />
  <button className="display-open" disabled={!settingsReady} onClick={() => setDisplayOpen(true)}>

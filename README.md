@@ -11,13 +11,21 @@ npm run dev
 
 ## Windows x64 · Instalador
 
-Descarga [Project-WMB-0.2.6-x64-Setup.exe](https://github.com/RogerVGX/project-wmb/releases/download/v0.2.6/Project-WMB-0.2.6-x64-Setup.exe), cierra Project WMB y ejecuta el instalador. La instalación es por usuario, funciona sin conexión e incluye Electron, SQLite y la biblioteca en español. Crea accesos en el escritorio y en el menú Inicio. Para actualizar, ejecuta el nuevo Setup con la misma cuenta de Windows.
+Descarga [Project-WMB-0.2.7-x64-Setup.exe](https://github.com/RogerVGX/project-wmb/releases/download/v0.2.7/Project-WMB-0.2.7-x64-Setup.exe), cierra Project WMB y ejecuta el instalador. La instalación es por usuario, funciona sin conexión e incluye Electron, SQLite y la biblioteca en español. Crea accesos en el escritorio y en el menú Inicio. Para actualizar, ejecuta el nuevo Setup con la misma cuenta de Windows.
 
 Los binarios se instalan normalmente en `%LOCALAPPDATA%\Programs\project-wmb`. En las propiedades del ejecutable y en **Aplicaciones instaladas** figura Roger Ramirez. La distribución carece de firma digital, por lo que los avisos de seguridad de Windows pueden indicar que el editor es desconocido.
 
 El perfil sigue en `%APPDATA%\project-wmb`, fuera de la instalación. Si falta `wmb.sqlite`, el primer inicio copia la base inicial de 495 sermones y 116.274 párrafos. Si usabas el portable en esa cuenta, se reutiliza la biblioteca. Actualizar o desinstalar y reinstalar de forma normal conserva la base, los marcadores, el historial, los temas y las preferencias. Para respaldar el perfil, cierra la aplicación y copia la carpeta completa. El instalador no transfiere tus datos a otro PC.
 
-Cuando la biblioteca está lista, la ventana de control consulta una vez [GitHub Releases](https://github.com/RogerVGX/project-wmb/releases/latest) en segundo plano. Si hay una versión más reciente, pulsa **Nueva versión** en el encabezado para abrir su publicación en el navegador y descargar el instalador manualmente. La **×** oculta solo esa versión en el perfil local. Sin conexión, ante errores de GitHub o tras 5 segundos de espera, la aplicación continúa sin mostrar avisos.
+### Actualizar desde Project WMB
+
+La biblioteca consulta [GitHub Releases](https://github.com/RogerVGX/project-wmb/releases/latest) una vez al iniciar. Si hay una versión más reciente, el aviso ofrece **Descargar** para Windows x64. La **×** oculta solo esa versión. Si la consulta inicial falla o tarda más de 5 segundos, puedes seguir trabajando y usar **Help → Open releases on GitHub** cuando recuperes la conexión.
+
+1. Puedes seguir proyectando durante la descarga. El porcentaje indica los bytes recibidos. **Cancelar** elimina la copia parcial. Puedes **Reintentar** o **Abrir en GitHub**.
+2. El instalador se guarda en una carpeta temporal de Windows. La aplicación comprueba el tamaño, el formato y el SHA-256 publicado en GitHub, las notas o un archivo de sumas. Si hay discrepancias, descarta el archivo. Si falta el SHA-256, lo indica antes de pedir confirmación.
+3. Pulsa **Instalar** al terminar la presentación. **Cancelar** conserva LIVE. **Cerrar e instalar** vuelve a comprobar el archivo, cierra la proyección, el plugin y la biblioteca, y deja que Windows inicie el instalador. Si estás importando sermones, espera a que finalice la importación.
+
+Si usas la versión 0.2.6 o una anterior, descarga e instala la 0.2.7 manualmente. A partir de la 0.2.7 podrás descargar e instalar las siguientes versiones desde Project WMB.
 
 ### Compilar y comprobar la distribución
 
@@ -29,10 +37,13 @@ En Windows x64 con Node.js 24, npm y los 495 JSON del lote verificado en `data/s
 npm ci
 npm run dist:win
 npm test
+node_modules\.bin\electron.cmd tests/update-smoke.cjs
 npm run test:installer
 ```
 
 La compilación puede descargar herramientas de empaquetado. Valida la semilla antes de empaquetar y excluye PDF, JSON originales, respaldos e informes. El nombre del instalador refleja la versión de `package.json` y el campo `author` determina la compañía y el editor registrado.
+
+Para publicar una actualización, conserva el nombre `Project-WMB-<versión>-x64-Setup.exe` y la misma versión en el tag, con o sin prefijo `v`. Puedes adjuntar `<nombre completo del instalador>.sha256` o `checksums.txt` con una línea `<SHA-256>  <nombre del archivo>`. La prueba `update-smoke.cjs` simula GitHub y la entrega al instalador en un perfil temporal.
 
 Ejecuta la prueba de instalación en una sesión de Windows sin Project WMB instalado ni en ejecución. Crea temporalmente accesos y una entrada en Aplicaciones instaladas, inicia la aplicación con un perfil de prueba y retira la instalación al terminar. Sin argumentos prueba la reinstalación de la misma versión. Para verificar una actualización entre versiones, indica un instalador anterior de confianza, por ejemplo `npm run test:installer -- release/Project-WMB-0.2.5-x64-Setup.exe`. Véase [instalador para Windows](spec/SPEC-windows-installer.md).
 

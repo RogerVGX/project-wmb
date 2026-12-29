@@ -42,8 +42,17 @@ type SettingsInput = Omit<Settings,WorkspaceKeys> & Partial<Pick<Settings,Worksp
 export type PluginStatus = { running: boolean; host: string; port: number; clients: number; urls: Record<ViewName, string> };
 export type PresentationKey = 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight' | 'Enter';
 export type AvailableUpdate = Readonly<{ tag_name: string; releaseUrl: string }>;
+export type UpdateProgress =
+  | { phase: 'manual' | 'available' | 'cancelled' | 'verifying' | 'installing' }
+  | { phase: 'downloading'; received: number; total: number }
+  | { phase: 'ready'; verified: boolean; message?: string }
+  | { phase: 'error'; message: string };
 export type WmbApi = {
   checkForUpdates(): Promise<AvailableUpdate | null>;
+  downloadUpdate(): Promise<void>;
+  cancelUpdate(): Promise<void>;
+  installUpdate(): Promise<void>;
+  onUpdateProgress(callback: (value: UpdateProgress) => void): () => void;
   manageThemes(operation: ThemeOperation): Promise<ThemeReply>;
   currentTheme(): Promise<PublicTheme>;
   onPublicTheme(callback: (theme: PublicTheme) => void): () => void;
